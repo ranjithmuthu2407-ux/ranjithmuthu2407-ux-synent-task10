@@ -1,0 +1,4 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Task Manager{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><nav><a class="brand" href="{{ url_for('dashboard') }}">Task Manager</a>{% if session.username %}<div>{{ session.username }} <a href="{{ url_for('logout') }}">Logout</a></div>{% endif %}</nav>
+<main>{% for category, message in get_flashed_messages(with_categories=true) %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main></body></html>
